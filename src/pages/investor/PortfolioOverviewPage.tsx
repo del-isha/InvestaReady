@@ -33,15 +33,6 @@ export const PortfolioOverviewPage: React.FC = () => {
   const portfolioMoic = (totalValuation / totalDeployed).toFixed(2);
   const aggregateArr = portfolioCompanies.reduce((acc, c) => acc + c.arr, 0);
 
-  const sectorChartData = [
-    { sector: 'AI Infrastructure', value: 28000000, arr: 3840000 },
-    { sector: 'Post-Quantum Crypto', value: 45000000, arr: 7420000 },
-    { sector: 'Autonomous Supply Chain', value: 24000000, arr: 4120000 },
-    { sector: 'BioSciences', value: 16500000, arr: 2150000 },
-    { sector: 'B2B Fintech', value: 11000000, arr: 1280000 },
-    { sector: 'Legal Intelligence', value: 9500000, arr: 890000 },
-  ];
-
   return (
     <div className="space-y-6 pb-12">
       {/* Investor Brief Header */}
@@ -50,15 +41,15 @@ export const PortfolioOverviewPage: React.FC = () => {
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span className="text-xs font-semibold text-blue-400 bg-blue-500/10 px-2.5 py-0.5 rounded-full border border-blue-500/20 flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Horizon Ventures Fund II • 100% Bank-Audited
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Portfolio Intelligence • Reconciled Records
               </span>
-              <span className="text-xs text-slate-400">All 6 portfolio companies synchronized</span>
+              <span className="text-xs text-slate-400">6 active portfolio companies monitored</span>
             </div>
             <h1 className="text-2xl font-bold text-white tracking-tight">
-              Portfolio Health & Performance Dashboard
+              Portfolio Performance & Traceability
             </h1>
             <p className="mt-1 text-sm text-slate-300 max-w-2xl leading-relaxed">
-              Monitoring $18.2M in deployed institutional capital across 6 active investments. Aggregate portfolio MOIC is <strong>2.46x</strong> with verified bank source hashes.
+              Monitoring $18.2M in deployed capital across 6 portfolio investments. Aggregate portfolio return multiple is <strong>{portfolioMoic}x</strong> with verified source records.
             </p>
           </div>
 
@@ -68,7 +59,7 @@ export const PortfolioOverviewPage: React.FC = () => {
               className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center gap-2 shadow-lg shadow-blue-600/30 transition-all"
             >
               <ShieldCheck className="w-4 h-4" />
-              <span>Inspect Source Proofs</span>
+              <span>Explore Source Records</span>
             </button>
             <button
               onClick={() => setInvestorSection('questions')}
@@ -83,19 +74,19 @@ export const PortfolioOverviewPage: React.FC = () => {
       {/* Aggregate Portfolio Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <MetricCard
-          title="Total Capital Deployed"
+          title="Total Capital Invested"
           value={`$${(totalDeployed / 1000000).toFixed(1)}M`}
-          change="6 Active Portfolio Co."
+          change="6 Portfolio Co."
           isPositive={true}
-          subtext="Initial check size across Fund II"
+          subtext="Initial capital deployed"
           icon={<DollarSign className="w-5 h-5 text-blue-400" />}
         />
         <MetricCard
-          title="Current Fair Market Value"
+          title="Current Portfolio Value"
           value={`$${(totalValuation / 1000000).toFixed(1)}M`}
           change={`+${portfolioMoic}x Gross MOIC`}
           isPositive={true}
-          subtext="Net IRR: 38.4% annualized"
+          subtext="Estimated combined valuation"
           icon={<TrendingUp className="w-5 h-5 text-emerald-400" />}
         />
         <MetricCard
@@ -108,24 +99,24 @@ export const PortfolioOverviewPage: React.FC = () => {
           sourceVerified
         />
         <MetricCard
-          title="Audited Transparency Index"
+          title="Record Traceability Index"
           value="95.5%"
-          change="5/6 Fully Reconciled"
+          change="5 of 6 Reconciled"
           isPositive={true}
-          subtext="1 company pending QBO refresh"
+          subtext="Metrics mapped to bank statements"
           icon={<ShieldCheck className="w-5 h-5 text-cyan-400" />}
           sourceVerified
         />
       </div>
 
-      {/* Main Grid: Sector Exposure & Watchlist Alerts */}
+      {/* Main Grid: Valuation Exposure Chart & Watchlist */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left 2 Cols: Valuation Exposure Chart */}
+        {/* Left 2 Cols: Valuation Chart */}
         <div className="lg:col-span-2 p-6 rounded-2xl bg-slate-900/70 border border-slate-800">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-base font-bold text-white">Fair Value & ARR by Portfolio Company</h3>
-              <p className="text-xs text-slate-400">Current implied post-money valuation against annualized revenue</p>
+              <h3 className="text-base font-bold text-white">Company Valuation & ARR Distribution</h3>
+              <p className="text-xs text-slate-400">Current post-money implied valuation across active portfolio companies</p>
             </div>
             <div className="flex items-center gap-3 text-xs">
               <span className="flex items-center gap-1.5 text-slate-300">
@@ -159,11 +150,11 @@ export const PortfolioOverviewPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Right 1 Col: Urgent Watchlist & Health Indicators */}
+        {/* Right 1 Col: Urgent Watchlist */}
         <div className="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 flex flex-col justify-between">
           <div>
-            <h3 className="text-base font-bold text-white mb-1">Portfolio Risk Watchlist</h3>
-            <p className="text-xs text-slate-400 mb-4">Companies requiring lead partner attention</p>
+            <h3 className="text-base font-bold text-white mb-1">Company Runway Watchlist</h3>
+            <p className="text-xs text-slate-400 mb-4">Companies requiring lead partner operational attention</p>
 
             <div className="space-y-3">
               <div className="p-3.5 rounded-xl bg-amber-950/20 border border-amber-900/40 text-xs">
@@ -174,7 +165,7 @@ export const PortfolioOverviewPage: React.FC = () => {
                   </Badge>
                 </div>
                 <p className="text-slate-300 text-[11px] leading-relaxed">
-                  Monthly burn expanded to $285k. Two Fortune 50 enterprise contracts pending deployment in Dec.
+                  Monthly burn is at $285k. Two enterprise deployment SOWs pending Q4 close to stabilize cash flow.
                 </p>
                 <div className="mt-2 text-[10px] text-amber-400 font-semibold flex items-center justify-between">
                   <span>Lead: David Chen</span>
@@ -195,7 +186,7 @@ export const PortfolioOverviewPage: React.FC = () => {
                   </Badge>
                 </div>
                 <p className="text-slate-300 text-[11px] leading-relaxed">
-                  Seed breakout outperforming target. Rule of 40 score hit 72.0%. Candidate for Series A preemptive term sheet.
+                  Seed stage company outperforming target metrics. Rule of 40 score hit 72.0%.
                 </p>
                 <div className="mt-2 text-[10px] text-emerald-400 font-semibold">
                   Lead: Sarah Jenkins
@@ -218,7 +209,7 @@ export const PortfolioOverviewPage: React.FC = () => {
         <div className="flex items-center justify-between mb-4">
           <div>
             <h3 className="text-base font-bold text-white">Active Portfolio Companies</h3>
-            <p className="text-xs text-slate-400">Live operational financial data and verification status</p>
+            <p className="text-xs text-slate-400">Overview of financial health, growth trajectory, and record reconciliation status</p>
           </div>
           <button
             onClick={() => setInvestorSection('companies')}
@@ -236,9 +227,9 @@ export const PortfolioOverviewPage: React.FC = () => {
                 <th className="pb-3 font-semibold">Stage & Sector</th>
                 <th className="pb-3 font-semibold">ARR (Run Rate)</th>
                 <th className="pb-3 font-semibold">YoY Growth</th>
-                <th className="pb-3 font-semibold">Runway</th>
+                <th className="pb-3 font-semibold">Est. Runway</th>
                 <th className="pb-3 font-semibold">MOIC / IRR</th>
-                <th className="pb-3 font-semibold">Transparency</th>
+                <th className="pb-3 font-semibold">Record Traceability</th>
                 <th className="pb-3 font-semibold text-center">Status</th>
               </tr>
             </thead>
@@ -282,7 +273,7 @@ export const PortfolioOverviewPage: React.FC = () => {
                   </td>
                   <td className="py-3.5">
                     <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-                      <ShieldCheck className="w-3 h-3" /> {c.transparencyScore}% Proof
+                      <ShieldCheck className="w-3 h-3" /> {c.traceabilityScore}% Traceable
                     </span>
                   </td>
                   <td className="py-3.5 text-center">

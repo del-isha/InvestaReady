@@ -14,41 +14,39 @@ import {
 import { Badge } from '../../components/common/Badge';
 
 export const InvestorReportsPage: React.FC = () => {
-  const [reportType, setReportType] = useState<'lp' | 'valuation' | 'audit'>('lp');
-
   const generatedReports = [
     {
       id: 'REP-Q3-2026',
-      title: 'Horizon Ventures Fund II — Q3 2026 LP Quarterly Report',
+      title: 'Portfolio Performance & Financial Health Summary (Q3 2026)',
       period: 'Period: July 1 - Sept 30, 2026',
-      fileSize: '4.8 MB',
-      type: 'PDF + Financial Model',
-      status: 'Audited & Published',
+      fileSize: '3.4 MB',
+      type: 'PDF + Data Tables',
+      status: 'Published',
       date: 'Oct 15, 2026',
     },
     {
       id: 'REP-VAL-2026',
-      title: 'ASC 820 Mark-to-Market Portfolio Valuation Schedule',
-      period: 'Fair Value as of Sept 30, 2026',
-      fileSize: '2.1 MB',
+      title: 'Company Valuation & Multiple Benchmarking Overview',
+      period: 'As of Sept 30, 2026',
+      fileSize: '1.8 MB',
       type: 'Excel (.XLSX)',
-      status: 'Verified by EY',
+      status: 'Updated',
       date: 'Oct 22, 2026',
     },
     {
       id: 'REP-DIL-APEX',
-      title: 'Apex Technologies Series A Verified Diligence Package',
-      period: 'Complete Bank Feeds & Cap Table Proof',
-      fileSize: '12.4 MB',
-      type: 'Encrypted Zip',
-      status: 'Live Webhook Sync',
+      title: 'Apex Technologies Series A Financial & Due Diligence Package',
+      period: 'Contributing Bank Statements & Cap Table Summary',
+      fileSize: '8.4 MB',
+      type: 'PDF Document Bundle',
+      status: 'Reconciled',
       date: 'Nov 20, 2026',
     },
     {
       id: 'REP-ANN-2025',
-      title: 'Fund II Annual Audit & Tax Schedule K-1 Pack',
+      title: 'Portfolio Historical Financials Summary (2025)',
       period: 'Fiscal Year 2025',
-      fileSize: '8.2 MB',
+      fileSize: '5.2 MB',
       type: 'PDF Package',
       status: 'Archived',
       date: 'March 14, 2026',
@@ -61,22 +59,22 @@ export const InvestorReportsPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold text-white tracking-tight">Investor & LP Reporting Center</h1>
+            <h1 className="text-2xl font-bold text-white tracking-tight">Investor Reports & Diligence Packages</h1>
             <Badge variant="brand" size="sm">
-              Fund Administration
+              Portfolio Reporting
             </Badge>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            Generate and export institutional LP quarterly letters, ASC 820 fair-value schedules, and comprehensive audit packs.
+            Access quarterly performance summaries, company due diligence packages, and financial traceability schedules.
           </p>
         </div>
 
         <button
-          onClick={() => alert('Generating custom LP Report Package...')}
+          onClick={() => alert('Generating custom Portfolio Summary Package...')}
           className="flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-md transition-all"
         >
           <FolderArchive className="w-4 h-4" />
-          <span>Generate Q4 LP Memo</span>
+          <span>Generate Portfolio Summary</span>
         </button>
       </div>
 
@@ -106,8 +104,8 @@ export const InvestorReportsPage: React.FC = () => {
             </div>
 
             <div className="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-              <span className="text-xs text-slate-400 font-mono flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Tamper Evident
+              <span className="text-xs text-slate-400 font-sans flex items-center gap-1">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Source Verified
               </span>
               <button
                 onClick={() => alert(`Downloading ${report.title}`)}
@@ -121,20 +119,20 @@ export const InvestorReportsPage: React.FC = () => {
         ))}
       </div>
 
-      {/* ASC 820 Valuation Preview */}
+      {/* Methodology Note */}
       <div className="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-base font-bold text-white">ASC 820 Fair Value Mark-to-Market Schedule</h3>
-            <p className="text-xs text-slate-400">Audited quarterly valuation matrix across all Fund II portfolio holdings</p>
+            <h3 className="text-base font-bold text-white">Financial Reporting Transparency</h3>
+            <p className="text-xs text-slate-400">Underlying methodology for reported metrics and source records</p>
           </div>
           <button className="text-xs text-blue-400 font-semibold hover:underline flex items-center gap-1">
-            <Download className="w-3.5 h-3.5" /> Export Schedule (.XLSX)
+            <Download className="w-3.5 h-3.5" /> Export All Summary Tables (.XLSX)
           </button>
         </div>
 
         <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-300 leading-relaxed">
-          All investments are valued using Level 3 unobservable market inputs compliant with US GAAP ASC 820. Revenue multiples are derived from median enterprise B2B SaaS public comps calibrated to current ARR velocity and gross margins.
+          All financial reports in Investor-Ready are compiled directly from monthly bank statements, general ledger accounting feeds, and customer contract deposits. Revenue multiples and growth benchmarks reflect standard B2B SaaS operational definitions.
         </div>
       </div>
     </div>

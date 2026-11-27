@@ -7,8 +7,9 @@ import {
   CreditCard,
   FileText,
   AlertTriangle,
-  ExternalLink,
   CheckCircle,
+  HelpCircle,
+  FileCode2,
 } from 'lucide-react';
 import { Transaction } from '../../types';
 import { Badge } from './Badge';
@@ -50,7 +51,7 @@ export const TransactionDrawer: React.FC<TransactionDrawerProps> = ({
                   {transaction.status.toUpperCase()}
                 </Badge>
               </div>
-              <h2 className="text-lg font-bold text-white mt-1">Transaction Proof & Details</h2>
+              <h2 className="text-lg font-bold text-white mt-1">Transaction Source & Traceability</h2>
             </div>
             <button
               onClick={onClose}
@@ -60,10 +61,10 @@ export const TransactionDrawer: React.FC<TransactionDrawerProps> = ({
             </button>
           </div>
 
-          {/* Amount Hero */}
+          {/* Amount Summary */}
           <div className="my-6 p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
             <span className="text-xs font-medium text-slate-400 uppercase tracking-wider block">
-              {isRevenue ? 'Net Inflow / Recognized Revenue' : 'Net Outflow / Recognized Expense'}
+              {isRevenue ? 'Recognized Revenue' : 'Operational Expense'}
             </span>
             <div
               className={`text-3xl font-extrabold font-mono mt-1 ${
@@ -77,59 +78,73 @@ export const TransactionDrawer: React.FC<TransactionDrawerProps> = ({
             </div>
           </div>
 
-          {/* Source Ledger Proof */}
+          {/* Source Record Traceability Box */}
           <div className="mb-6 p-4 rounded-xl bg-blue-950/20 border border-blue-900/40">
             <div className="flex items-center gap-2 text-blue-400 font-semibold text-xs mb-1">
               <ShieldCheck className="w-4 h-4" />
-              <span>Cryptographic Ledger Proof (Auditable)</span>
+              <span>Underlying Source Record Reference</span>
             </div>
             <p className="text-xs text-slate-300">
-              This transaction is matched against direct banking webhook logs. Tamper-evident hash:
+              Traced to bank statement settlement entry and general ledger chart of accounts:
             </p>
-            <div className="mt-2 font-mono text-[11px] bg-slate-900/90 text-blue-300 p-2 rounded border border-blue-900/50 break-all select-all">
-              {transaction.verifiedSourceHash} • SHA-256
+            <div className="mt-2 font-mono text-xs bg-slate-900/90 text-blue-300 p-2.5 rounded-lg border border-blue-900/50 flex items-center justify-between">
+              <span>{transaction.sourceRecordRef}</span>
+              <span className="text-[10px] text-slate-400 font-sans">{transaction.sourceType}</span>
             </div>
           </div>
+
+          {/* Calculation Trace if available */}
+          {transaction.calculationTrace && (
+            <div className="mb-6 p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+              <div className="flex items-center gap-2 text-slate-300 font-semibold text-xs mb-1">
+                <FileCode2 className="w-4 h-4 text-emerald-400" />
+                <span>Calculation Trace & Contributing Items</span>
+              </div>
+              <p className="text-xs text-slate-300 leading-relaxed">
+                {transaction.calculationTrace}
+              </p>
+            </div>
+          )}
 
           {/* Attributes List */}
           <div className="space-y-4 text-sm">
             <div className="flex items-center justify-between py-2 border-b border-slate-800/60">
-              <span className="text-slate-400 flex items-center gap-2">
-                <Building className="w-4 h-4 text-slate-500" /> Counterparty / Vendor
+              <span className="text-slate-400 flex items-center gap-2 text-xs">
+                <Building className="w-4 h-4 text-slate-500" /> Vendor / Counterparty
               </span>
-              <span className="text-white font-medium">{transaction.vendor}</span>
+              <span className="text-white font-medium text-xs">{transaction.vendor}</span>
             </div>
 
             <div className="flex items-center justify-between py-2 border-b border-slate-800/60">
-              <span className="text-slate-400 flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-slate-500" /> Date Settled
+              <span className="text-slate-400 flex items-center gap-2 text-xs">
+                <Calendar className="w-4 h-4 text-slate-500" /> Settlement Date
               </span>
               <span className="text-white font-mono text-xs">{transaction.date}</span>
             </div>
 
             <div className="flex items-center justify-between py-2 border-b border-slate-800/60">
-              <span className="text-slate-400 flex items-center gap-2">
+              <span className="text-slate-400 flex items-center gap-2 text-xs">
                 <CreditCard className="w-4 h-4 text-slate-500" /> Department Cost Center
               </span>
-              <span className="text-white font-medium">{transaction.department}</span>
+              <span className="text-white font-medium text-xs">{transaction.department}</span>
             </div>
 
             <div className="flex items-center justify-between py-2 border-b border-slate-800/60">
-              <span className="text-slate-400 flex items-center gap-2">
-                <FileText className="w-4 h-4 text-slate-500" /> Category
+              <span className="text-slate-400 flex items-center gap-2 text-xs">
+                <FileText className="w-4 h-4 text-slate-500" /> Accounting Category
               </span>
-              <span className="text-slate-200">{transaction.category}</span>
+              <span className="text-slate-200 text-xs">{transaction.category}</span>
             </div>
 
             <div className="flex items-center justify-between py-2 border-b border-slate-800/60">
-              <span className="text-slate-400">Receipt / Invoice Attached</span>
+              <span className="text-slate-400 text-xs">Receipt / Invoice Attached</span>
               {transaction.hasReceipt ? (
                 <span className="inline-flex items-center text-xs text-emerald-400 font-medium">
-                  <CheckCircle className="w-3.5 h-3.5 mr-1" /> PDF Attached (1.4 MB)
+                  <CheckCircle className="w-3.5 h-3.5 mr-1" /> Invoice Attached (PDF)
                 </span>
               ) : (
                 <span className="inline-flex items-center text-xs text-rose-400 font-medium">
-                  <AlertTriangle className="w-3.5 h-3.5 mr-1" /> Missing Receipt
+                  <AlertTriangle className="w-3.5 h-3.5 mr-1" /> Missing Invoice
                 </span>
               )}
             </div>
@@ -137,7 +152,7 @@ export const TransactionDrawer: React.FC<TransactionDrawerProps> = ({
             {transaction.notes && (
               <div className="pt-2">
                 <label className="text-xs text-slate-400 font-medium block mb-1.5">
-                  Accounting & Founder Notes
+                  Accounting & Operational Notes
                 </label>
                 <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 leading-relaxed">
                   {transaction.notes}

@@ -27,8 +27,8 @@ export const InvestorSharingPage: React.FC = () => {
     {
       id: 'LINK-881',
       recipient: 'Horizon Ventures (Lead Series A)',
-      tier: 'Institutional Deep Diligence',
-      permissions: 'Full Bank Hashes + Cap Table + GL Feeds',
+      tier: 'Institutional Diligence',
+      permissions: 'Reconciled Statements + Cap Table + GL Records',
       created: 'Nov 12, 2026',
       expiresIn: '24 days left',
       viewsCount: 18,
@@ -48,7 +48,7 @@ export const InvestorSharingPage: React.FC = () => {
     },
     {
       id: 'LINK-883',
-      recipient: 'Sequoia Capital Enterprise Growth Team',
+      recipient: 'Growth Fund Investment Team',
       tier: 'Prospective Diligence (Watermarked)',
       permissions: '12-Month Historicals + Unit Economics',
       created: 'Nov 24, 2026',
@@ -63,7 +63,7 @@ export const InvestorSharingPage: React.FC = () => {
     {
       id: 'LOG-01',
       investor: 'Sarah Jenkins (Horizon Ventures)',
-      action: 'Inspected October 2026 Stripe Payout Ledger Proof #PROOF-9941',
+      action: 'Inspected October 2026 Stripe Payout Settlement Record #STRIPE-BATCH-202610-314K',
       ip: '198.51.100.44 (San Francisco, CA)',
       time: '12 minutes ago',
       verified: true,

@@ -42,16 +42,16 @@ export const OverviewPage: React.FC = () => {
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span className="text-xs font-semibold text-blue-400 bg-blue-500/10 px-2.5 py-0.5 rounded-full border border-blue-500/20 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5" /> AI Executive Brief • November 2026
+                <Sparkles className="w-3.5 h-3.5" /> AI Executive Summary • November 2026
               </span>
-              <span className="text-xs text-slate-400">All bank accounts reconciled 12m ago</span>
+              <span className="text-xs text-slate-400">Sample Company Workspace • Reconciled Records</span>
             </div>
             <h1 className="text-2xl font-bold text-white tracking-tight">
-              Strong Q4 Trajectory: 29.5 Months of Runway
+              Strong Q4 Trajectory: 29.5 Months of Estimated Runway
             </h1>
             <p className="mt-1 text-sm text-slate-300 max-w-2xl leading-relaxed">
-              Revenue surged 18.4% QoQ to $320k MRR while net monthly burn lowered by 12.8% to $84k.
-              All bank transactions are verified with zero unreconciled anomalies.
+              Revenue reached $320k MRR (+18.4% QoQ) while net monthly burn lowered by 12.8% to $84k.
+              All operating transactions are mapped to bank statement records with high traceability.
             </p>
           </div>
 
@@ -68,7 +68,7 @@ export const OverviewPage: React.FC = () => {
               className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 flex items-center gap-2 transition-all"
             >
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>Generate Share Link</span>
+              <span>Investor Sharing Portal</span>
             </button>
           </div>
         </div>
@@ -97,7 +97,7 @@ export const OverviewPage: React.FC = () => {
           onClick={() => setFounderSection('optimizer')}
         />
         <MetricCard
-          title="Liquid Cash Runway"
+          title="Estimated Cash Runway"
           value={founderMetrics.runway.value}
           change={founderMetrics.runway.change}
           isPositive={founderMetrics.runway.isPositive}
@@ -107,11 +107,11 @@ export const OverviewPage: React.FC = () => {
           onClick={() => setFounderSection('forecasting')}
         />
         <MetricCard
-          title="Transparency Score"
-          value={founderMetrics.transparencyScore.value}
-          change={founderMetrics.transparencyScore.change}
-          isPositive={founderMetrics.transparencyScore.isPositive}
-          subtext={founderMetrics.transparencyScore.subtext}
+          title="Financial Traceability"
+          value={founderMetrics.traceabilityScore.value}
+          change={founderMetrics.traceabilityScore.change}
+          isPositive={founderMetrics.traceabilityScore.isPositive}
+          subtext={founderMetrics.traceabilityScore.subtext}
           sourceVerified
           icon={<ShieldCheck className="w-5 h-5 text-cyan-400" />}
           onClick={() => setFounderSection('reconciliation')}
@@ -133,7 +133,7 @@ export const OverviewPage: React.FC = () => {
         <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
           <div className="text-[11px] text-slate-400 font-medium">Rule of 40</div>
           <div className="text-base font-bold text-white font-mono mt-0.5">{founderMetrics.ruleOf40.value}</div>
-          <div className="text-[10px] text-emerald-400 font-medium mt-1">Top Decile</div>
+          <div className="text-[10px] text-emerald-400 font-medium mt-1">Growth + Margin</div>
         </div>
         <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
           <div className="text-[11px] text-slate-400 font-medium">CAC Payback</div>
@@ -143,23 +143,23 @@ export const OverviewPage: React.FC = () => {
         <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
           <div className="text-[11px] text-slate-400 font-medium">Magic Number</div>
           <div className="text-base font-bold text-white font-mono mt-0.5">{founderMetrics.magicNumber.value}</div>
-          <div className="text-[10px] text-emerald-400 font-medium mt-1">High Efficiency</div>
+          <div className="text-[10px] text-emerald-400 font-medium mt-1">Sales Efficiency</div>
         </div>
         <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
-          <div className="text-[11px] text-slate-400 font-medium">Total Liquid Reserves</div>
+          <div className="text-[11px] text-slate-400 font-medium">Liquid Cash Reserves</div>
           <div className="text-base font-bold text-white font-mono mt-0.5">{founderMetrics.cashOnHand.value}</div>
-          <div className="text-[10px] text-slate-400 font-medium mt-1">SVB + Mercury</div>
+          <div className="text-[10px] text-slate-400 font-medium mt-1">SVB & Mercury Balances</div>
         </div>
       </div>
 
-      {/* Main Charts: Revenue vs Burn & Department Breakdown */}
+      {/* Main Charts: Revenue vs Expenses & Department Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left 2 cols: Revenue & Cash Flow Trend */}
         <div className="lg:col-span-2 p-6 rounded-2xl bg-slate-900/70 border border-slate-800">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-base font-bold text-white">Revenue vs Total Expenses</h3>
-              <p className="text-xs text-slate-400">Monthly recognized revenue versus total operational burn</p>
+              <h3 className="text-base font-bold text-white">Revenue vs Operating Expenses</h3>
+              <p className="text-xs text-slate-400">Monthly recognized revenue versus total operational cash outflow</p>
             </div>
             <div className="flex items-center gap-4 text-xs">
               <div className="flex items-center gap-1.5">
@@ -265,20 +265,20 @@ export const OverviewPage: React.FC = () => {
           </div>
 
           <div className="mt-6 p-3 rounded-xl bg-blue-950/20 border border-blue-900/30 text-xs text-slate-300">
-            <span className="font-semibold text-blue-400 block mb-0.5">Optimization Highlight</span>
-            Consolidating monitoring tooling into Grafana can reduce Engineering infra spend by $2,360/mo.
+            <span className="font-semibold text-blue-400 block mb-0.5">Optimization Insight</span>
+            Consolidating overlapping observability tools into a single platform can save an estimated $2,360/mo.
           </div>
         </div>
       </div>
 
-      {/* Bottom Row: Recent Verified Activity & Key Financial Alerts */}
+      {/* Bottom Row: Recent Verified Activity & Health Indicators */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Recent Transactions List (2 cols) */}
         <div className="lg:col-span-2 p-6 rounded-2xl bg-slate-900/70 border border-slate-800">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-base font-bold text-white">Recent Transactions</h3>
-              <p className="text-xs text-slate-400">Directly synchronized from SVB, Mercury & Brex</p>
+              <p className="text-xs text-slate-400">Reconciled against bank and corporate card statements</p>
             </div>
             <button
               onClick={() => setFounderSection('transactions')}
@@ -352,12 +352,12 @@ export const OverviewPage: React.FC = () => {
         {/* Financial Health Indicators & AI Insights */}
         <div className="space-y-4">
           <div className="p-6 rounded-2xl bg-slate-900/70 border border-slate-800">
-            <h3 className="text-base font-bold text-white mb-2">Financial Health Scorecard</h3>
+            <h3 className="text-base font-bold text-white mb-2">Financial Health Indicators</h3>
             <div className="space-y-3 mt-4 text-xs">
               <div>
                 <div className="flex items-center justify-between text-slate-300 mb-1">
-                  <span>Audit Readiness</span>
-                  <span className="text-emerald-400 font-semibold">98% (Ready)</span>
+                  <span>Reconciliation Coverage</span>
+                  <span className="text-emerald-400 font-semibold">98% (Reconciled)</span>
                 </div>
                 <div className="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
                   <div className="h-full bg-emerald-500 rounded-full" style={{ width: '98%' }} />
@@ -367,7 +367,7 @@ export const OverviewPage: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between text-slate-300 mb-1">
                   <span>Burn Efficiency</span>
-                  <span className="text-blue-400 font-semibold">88% (High)</span>
+                  <span className="text-blue-400 font-semibold">88% (Healthy)</span>
                 </div>
                 <div className="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
                   <div className="h-full bg-blue-500 rounded-full" style={{ width: '88%' }} />
@@ -376,8 +376,8 @@ export const OverviewPage: React.FC = () => {
 
               <div>
                 <div className="flex items-center justify-between text-slate-300 mb-1">
-                  <span>Vendor Redundancy</span>
-                  <span className="text-amber-400 font-semibold">14% (Action Needed)</span>
+                  <span>Tool Overlap Index</span>
+                  <span className="text-amber-400 font-semibold">14% (Action Recommended)</span>
                 </div>
                 <div className="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
                   <div className="h-full bg-amber-500 rounded-full" style={{ width: '14%' }} />
@@ -389,23 +389,23 @@ export const OverviewPage: React.FC = () => {
               onClick={() => setFounderSection('optimizer')}
               className="w-full mt-5 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-colors"
             >
-              Optimize Active SaaS Spend
+              Review Optimization Opportunities
             </button>
           </div>
 
           <div className="p-5 rounded-2xl bg-gradient-to-br from-indigo-950/40 to-slate-900 border border-indigo-900/40">
             <div className="flex items-center gap-2 text-indigo-400 font-bold text-xs mb-2">
               <Sparkles className="w-4 h-4" />
-              <span>Next Investor Update Ready</span>
+              <span>Investor Update Ready</span>
             </div>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Your monthly financial deck and proof ledger for November are auto-compiled and ready for board review.
+              Your monthly financial summary and contributing records for November are compiled and ready for review.
             </p>
             <button
               onClick={() => setFounderSection('reports')}
               className="mt-3 text-xs text-blue-400 font-semibold hover:underline flex items-center gap-1"
             >
-              Review Board Package <ChevronRight className="w-3.5 h-3.5" />
+              Review Financial Reports <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>

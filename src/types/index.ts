@@ -34,9 +34,11 @@ export interface Transaction {
   type: 'expense' | 'revenue';
   status: 'reconciled' | 'flagged' | 'pending';
   source: 'Silicon Valley Bank' | 'Stripe' | 'Brex Card' | 'QuickBooks' | 'Mercury';
-  verifiedSourceHash: string;
+  sourceRecordRef: string;
+  sourceType: string;
   hasReceipt: boolean;
   notes?: string;
+  calculationTrace?: string;
 }
 
 export interface MetricSummary {
@@ -46,7 +48,7 @@ export interface MetricSummary {
   isPositive: boolean;
   trend: 'up' | 'down' | 'neutral';
   subtext?: string;
-  sourceVerified?: boolean;
+  traceable?: boolean;
 }
 
 export interface CompanyPortfolioItem {
@@ -60,8 +62,8 @@ export interface CompanyPortfolioItem {
   burnRate: number;
   runwayMonths: number;
   ruleOf40: number;
-  transparencyScore: number;
-  sourceAuditStatus: 'Fully Verified' | 'Partial Sync' | 'Discrepancy Detected';
+  traceabilityScore: number;
+  reconciliationStatus: 'Reconciled to Bank Records' | 'Pending Monthly Statements' | 'Discrepancy Under Review';
   leadPartner: string;
   initialInvestment: number;
   currentValuation: number;
@@ -78,20 +80,27 @@ export interface ExpenseOptimizationItem {
   projectedSavings: number;
   savingsPercentage: number;
   riskLevel: 'Low' | 'Medium' | 'High';
-  recommendationType: 'Redundant Tool' | 'Unused Seats' | 'Tier Renegotiation' | 'Billing Cycle Shift';
-  description: string;
-  actionStatus: 'Pending' | 'Applied' | 'Dismissed';
+  recommendationType:
+    | 'Duplicate Subscription'
+    | 'Overlapping Tool'
+    | 'Unused Seats'
+    | 'Contract Renegotiation'
+    | 'Billing Cycle Shift'
+    | 'Unusual Recurring Cost';
+  evidence: string;
+  actionStatus: 'Pending Review' | 'Approved' | 'Dismissed';
 }
 
-export interface AuditVerificationItem {
+export interface FinancialTraceabilityItem {
   id: string;
   metric: string;
   reportedValue: string;
-  auditedValue: string;
+  sourceCalculatedValue: string;
   variance: string;
-  ledgerProofId: string;
+  calculationFormula: string;
+  contributingRecordsCount: number;
   sourceInstitution: string;
-  syncTimestamp: string;
-  confidenceScore: number;
-  status: 'Verified' | 'Investigating' | 'Resolved';
+  sourceRecordRef: string;
+  reconciliationStatus: 'Reconciled' | 'Under Review' | 'Variance Explained';
+  lastReconciledDate: string;
 }

@@ -11,6 +11,8 @@ import {
   Layers,
   Sparkles,
   ExternalLink,
+  Eye,
+  Check,
 } from 'lucide-react';
 import { expenseOptimizations } from '../../data/mockData';
 import { Badge } from '../../components/common/Badge';
@@ -20,14 +22,14 @@ export const ExpenseOptimizerPage: React.FC = () => {
   const [items, setItems] = useState<ExpenseOptimizationItem[]>(expenseOptimizations);
   const [filterType, setFilterType] = useState<string>('All');
 
-  const totalIdentifiedSavings = items.reduce((acc, item) => acc + item.projectedSavings, 0);
-  const appliedSavings = items
-    .filter((item) => item.actionStatus === 'Applied')
+  const totalEstimatedSavings = items.reduce((acc, item) => acc + item.projectedSavings, 0);
+  const approvedSavings = items
+    .filter((item) => item.actionStatus === 'Approved')
     .reduce((acc, item) => acc + item.projectedSavings, 0);
 
-  const handleApply = (id: string) => {
+  const handleApprove = (id: string) => {
     setItems((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, actionStatus: 'Applied' } : item))
+      prev.map((item) => (item.id === id ? { ...item, actionStatus: 'Approved' } : item))
     );
   };
 
@@ -48,19 +50,19 @@ export const ExpenseOptimizerPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold text-white tracking-tight">AI Expense Optimizer & Burn Audit</h1>
+            <h1 className="text-2xl font-bold text-white tracking-tight">AI Expense Intelligence & Optimization</h1>
             <Badge variant="brand" size="sm">
-              Continuous Leakage Detection
+              Continuous Inefficiency Detection
             </Badge>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            Algorithmic audit of SaaS subscriptions, vendor contracts, redundant tooling, and cloud compute overages.
+            Detects potential duplicate subscriptions, overlapping services, unusual recurring expenses, and rising vendor costs with human approval controls.
           </p>
         </div>
 
         <button className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-md transition-all">
           <Sparkles className="w-4 h-4" />
-          <span>Run Fresh Deep Scan</span>
+          <span>Scan Vendor Accounts</span>
         </button>
       </div>
 
@@ -69,58 +71,58 @@ export const ExpenseOptimizerPage: React.FC = () => {
         <div className="p-5 rounded-2xl bg-gradient-to-br from-blue-950/40 to-slate-900 border border-blue-900/40">
           <div className="flex items-center justify-between">
             <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
-              Identified Annual Savings
+              Potential Annual Savings
             </span>
             <div className="p-2 rounded-xl bg-blue-500/10 text-blue-400">
               <Zap className="w-5 h-5" />
             </div>
           </div>
           <div className="text-3xl font-extrabold text-white font-mono mt-2">
-            ${totalIdentifiedSavings.toLocaleString()}
+            ${totalEstimatedSavings.toLocaleString()}
           </div>
-          <p className="text-xs text-emerald-400 font-medium mt-1">
-            +3.8 months of runway extension if all applied
+          <p className="text-xs text-slate-400 font-medium mt-1">
+            Estimated runway extension: ~3.8 months if all actions approved
           </p>
         </div>
 
         <div className="p-5 rounded-2xl bg-gradient-to-br from-emerald-950/30 to-slate-900 border border-emerald-900/40">
           <div className="flex items-center justify-between">
             <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
-              Applied Savings (Captured)
+              Approved Action Items
             </span>
             <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400">
               <CheckCircle2 className="w-5 h-5" />
             </div>
           </div>
           <div className="text-3xl font-extrabold text-emerald-400 font-mono mt-2">
-            ${appliedSavings.toLocaleString()}
+            ${approvedSavings.toLocaleString()}
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            AWS Reserved Instance 3-year plan locked in
+            AWS Compute Savings Plan reviewed and queued
           </p>
         </div>
 
         <div className="p-5 rounded-2xl bg-slate-900/70 border border-slate-800">
           <div className="flex items-center justify-between">
             <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
-              Optimization Opportunities
+              Pending Review
             </span>
             <div className="p-2 rounded-xl bg-amber-500/10 text-amber-400">
               <AlertTriangle className="w-5 h-5" />
             </div>
           </div>
           <div className="text-3xl font-extrabold text-white font-mono mt-2">
-            {items.filter((i) => i.actionStatus === 'Pending').length} Pending
+            {items.filter((i) => i.actionStatus === 'Pending Review').length} Items
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            4 Low risk, 1 Medium risk recommendations
+            Requires founder / manager approval
           </p>
         </div>
       </div>
 
       {/* Category Filter Pills */}
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        {['All', 'Redundant Tool', 'Unused Seats', 'Tier Renegotiation', 'Billing Cycle Shift'].map((type) => (
+        {['All', 'Duplicate Subscription', 'Overlapping Tool', 'Unused Seats', 'Contract Renegotiation', 'Billing Cycle Shift', 'Unusual Recurring Cost'].map((type) => (
           <button
             key={type}
             onClick={() => setFilterType(type)}
@@ -141,7 +143,7 @@ export const ExpenseOptimizerPage: React.FC = () => {
           <div
             key={item.id}
             className={`p-6 rounded-2xl border transition-all ${
-              item.actionStatus === 'Applied'
+              item.actionStatus === 'Approved'
                 ? 'bg-emerald-950/10 border-emerald-900/30'
                 : 'bg-slate-900/70 border-slate-800 hover:border-slate-700'
             }`}
@@ -150,7 +152,7 @@ export const ExpenseOptimizerPage: React.FC = () => {
               <div className="flex items-start gap-4">
                 <div
                   className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${
-                    item.actionStatus === 'Applied'
+                    item.actionStatus === 'Approved'
                       ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
                       : 'bg-blue-500/10 text-blue-400 border border-blue-500/20'
                   }`}
@@ -173,15 +175,16 @@ export const ExpenseOptimizerPage: React.FC = () => {
                       }
                       size="sm"
                     >
-                      {item.riskLevel} Risk
+                      {item.riskLevel} Operational Risk
                     </Badge>
                   </div>
-                  <p className="text-xs text-slate-300 mt-1.5 max-w-2xl leading-relaxed">
-                    {item.description}
-                  </p>
+                  <div className="mt-2 text-xs text-slate-300 leading-relaxed bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                    <span className="font-semibold text-blue-400 block mb-1">Evidence & Findings:</span>
+                    {item.evidence}
+                  </div>
                   <div className="mt-2 flex items-center gap-4 text-xs text-slate-400">
                     <span>
-                      Current Spend:{' '}
+                      Current Annual Spend:{' '}
                       <strong className="text-slate-200">
                         ${item.currentAnnualCost.toLocaleString()}/yr
                       </strong>
@@ -192,32 +195,32 @@ export const ExpenseOptimizerPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Right Side: Savings & Action */}
-              <div className="flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-800">
+              {/* Right Side: Estimated Savings & Human Approval Controls */}
+              <div className="flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-800 shrink-0">
                 <div className="text-left lg:text-right">
                   <span className="text-[10px] text-slate-400 uppercase font-semibold block">
-                    Annual Savings
+                    Estimated Annual Savings
                   </span>
                   <div className="text-xl font-bold font-mono text-emerald-400">
-                    +${item.projectedSavings.toLocaleString()}
+                    ~${item.projectedSavings.toLocaleString()}
                   </div>
-                  <span className="text-[11px] text-emerald-400/90 font-semibold">
-                    ({item.savingsPercentage}% Reduction)
+                  <span className="text-[11px] text-slate-400">
+                    (~{item.savingsPercentage}% reduction)
                   </span>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  {item.actionStatus === 'Applied' ? (
+                  {item.actionStatus === 'Approved' ? (
                     <span className="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-semibold bg-emerald-500/10 px-3 py-1.5 rounded-xl border border-emerald-500/20">
-                      <CheckCircle2 className="w-3.5 h-3.5" /> Applied to Budget
+                      <CheckCircle2 className="w-3.5 h-3.5" /> Approved by Founder
                     </span>
                   ) : (
                     <>
                       <button
-                        onClick={() => handleApply(item.id)}
+                        onClick={() => handleApprove(item.id)}
                         className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-sm transition-all"
                       >
-                        Execute Optimization
+                        Approve for Action
                       </button>
                       <button
                         onClick={() => handleDismiss(item.id)}

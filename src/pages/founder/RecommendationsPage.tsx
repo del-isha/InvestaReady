@@ -15,75 +15,77 @@ import { Badge } from '../../components/common/Badge';
 
 interface Recommendation {
   id: string;
-  category: 'Tax & Deductions' | 'Vendor Renegotiation' | 'Billing & Cash Flow' | 'Cloud Infrastructure';
+  category: 'Contract Renegotiation' | 'Billing & Cash Flow' | 'SaaS Consolidation' | 'Cloud Infrastructure';
   title: string;
   impactScore: number; // 1-10
   annualValue: string;
   effort: 'Low' | 'Medium' | 'High';
   description: string;
   status: 'New' | 'In Progress' | 'Completed';
-  complianceRef?: string;
+  actionableStep?: string;
 }
 
 export const RecommendationsPage: React.FC = () => {
   const [recommendations, setRecommendations] = useState<Recommendation[]>([
     {
       id: 'REC-01',
-      category: 'Tax & Deductions',
-      title: 'Claim Federal R&D Tax Credit (IRS Form 6765)',
-      impactScore: 9.8,
-      annualValue: '$124,000 Cash Credit',
-      effort: 'Low',
-      description:
-        'Because your engineering team writes proprietary AI model architectures and distributed algorithms, 72% of payroll qualifies under Section 41. Offsets employer payroll taxes directly via Gusto.',
-      status: 'New',
-      complianceRef: 'IRC Section 41 / 3111(f) Payroll Tax Credit',
-    },
-    {
-      id: 'REC-02',
       category: 'Billing & Cash Flow',
-      title: 'Incentivize Annual Upfront Prepayments with 10% Discount',
-      impactScore: 9.2,
+      title: 'Incentivize Customer Annual Upfront Prepayments with 10% Discount',
+      impactScore: 9.4,
       annualValue: '+$420,000 Upfront Cash',
       effort: 'Low',
       description:
-        'Converting 30% of monthly paying customers to annual upfront billing increases liquid bank reserves by $420k without taking equity dilution.',
+        'Converting 30% of monthly subscription accounts to annual upfront invoicing accelerates cash inflow into operating reserves, extending runway without equity dilution.',
       status: 'In Progress',
-      complianceRef: 'ASC 606 Deferred Revenue Standard',
+      actionableStep: 'Enable annual billing option on customer renewal invoices with automated 10% discount toggle.',
+    },
+    {
+      id: 'REC-02',
+      category: 'SaaS Consolidation',
+      title: 'Consolidate Overlapping Monitoring Spend from Datadog to Unified Platform',
+      impactScore: 8.8,
+      annualValue: '~$34,000 / yr Estimated Savings',
+      effort: 'Medium',
+      description:
+        'Custom metric ingestion and debug logs currently account for ~35% of monthly observability spend. Filtering staging logs and consolidating tools reduces recurring monthly charges.',
+      status: 'New',
+      actionableStep: 'Audit dev-cluster log pipelines and set retention caps to 7 days.',
     },
     {
       id: 'REC-03',
-      category: 'Vendor Renegotiation',
-      title: 'Consolidate Observability Spend from Datadog to Grafana Cloud',
-      impactScore: 8.5,
-      annualValue: '$34,000 / yr Savings',
-      effort: 'Medium',
+      category: 'Contract Renegotiation',
+      title: 'Right-Size Enterprise CRM License Tiers Based on Active Usage',
+      impactScore: 8.2,
+      annualValue: '~$22,400 / yr Estimated Savings',
+      effort: 'Low',
       description:
-        'Current Datadog APM bills are inflated by debug trace retention. Moving to Grafana Cloud or OpenTelemetry collector saves $2,830 monthly.',
+        'Advanced behavioral reporting and custom event add-ons show zero team usage over the last 90 days. Switching to the standard tier lowers the monthly software commitment.',
       status: 'New',
+      actionableStep: 'Request plan tier adjustment on the upcoming quarterly contract renewal.',
     },
     {
       id: 'REC-04',
-      category: 'Tax & Deductions',
-      title: 'State SaaS Sales Tax Exemption Certificates',
-      impactScore: 7.8,
-      annualValue: '$18,400 / yr Recovery',
+      category: 'Cloud Infrastructure',
+      title: 'Automate Cold Storage Tiering on Historical Datasets',
+      impactScore: 7.9,
+      annualValue: '~$14,200 / yr Estimated Savings',
       effort: 'Low',
       description:
-        'Filing reseller / production exemption certificates with AWS and Google Cloud removes unjust state sales tax charged on wholesale compute pipelines.',
-      status: 'New',
-      complianceRef: 'California BOE-230 Exemption Certificate',
+        'Over 80 TB of historical training embeddings and archived assets reside on high-frequency standard storage tiers. Enabling lifecycle rules to cold storage reduces storage costs by ~65%.',
+      status: 'Completed',
+      actionableStep: 'Applied automated 30-day lifecycle rule to deep archive buckets.',
     },
     {
       id: 'REC-05',
-      category: 'Cloud Infrastructure',
-      title: 'Activate AWS S3 Intelligent-Tiering on Training Datasets',
-      impactScore: 7.2,
-      annualValue: '$14,200 / yr Savings',
+      category: 'SaaS Consolidation',
+      title: 'Remove Inactive Workspace & Productivity Software Seats',
+      impactScore: 7.4,
+      annualValue: '~$10,080 / yr Estimated Savings',
       effort: 'Low',
       description:
-        '84 TB of training embeddings and historical model weights are stored on Standard S3. Enabling auto-tiering to Glacier Instant Retrieval reduces storage costs by 68%.',
-      status: 'Completed',
+        '14 team workspace licenses have had zero login activity for over 60 days following team transitions. Reclaiming these licenses avoids recurring idle seat charges.',
+      status: 'New',
+      actionableStep: 'Deprovision unassigned accounts in admin settings.',
     },
   ]);
 
@@ -101,18 +103,18 @@ export const RecommendationsPage: React.FC = () => {
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-bold text-white tracking-tight">Financial Intelligence Recommendations</h1>
             <Badge variant="brand" size="sm">
-              5 High-Impact Actions
+              5 Actionable Opportunities
             </Badge>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            Prioritized tactical improvements across corporate tax credits, vendor contract renegotiations, and working capital acceleration.
+            Prioritized operational improvements across vendor contract renegotiation, tool consolidation, and working capital acceleration.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <Badge variant="success" size="md">
-            <DollarSign className="w-3.5 h-3.5 inline mr-0.5" />
-            Total Value: $610,600 Identified
+          <Badge variant="neutral" size="md">
+            <DollarSign className="w-3.5 h-3.5 inline mr-0.5 text-emerald-400" />
+            Estimated Annual Impact: ~$500k+ Cash & Savings
           </Badge>
         </div>
       </div>
@@ -156,10 +158,10 @@ export const RecommendationsPage: React.FC = () => {
                   <p className="text-xs text-slate-300 mt-1 max-w-3xl leading-relaxed">
                     {rec.description}
                   </p>
-                  {rec.complianceRef && (
-                    <div className="mt-2 text-[11px] text-slate-400 flex items-center gap-1 font-mono">
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>Reference: {rec.complianceRef}</span>
+                  {rec.actionableStep && (
+                    <div className="mt-2 text-[11px] text-slate-400 flex items-center gap-1 font-sans">
+                      <span className="font-semibold text-slate-300">Action Step:</span>
+                      <span>{rec.actionableStep}</span>
                     </div>
                   )}
                 </div>
@@ -182,7 +184,7 @@ export const RecommendationsPage: React.FC = () => {
                 <div className="flex items-center gap-2">
                   {rec.status === 'Completed' ? (
                     <span className="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-semibold bg-emerald-500/10 px-3 py-1.5 rounded-xl border border-emerald-500/20">
-                      <CheckCircle2 className="w-3.5 h-3.5" /> Completed
+                      <CheckCircle2 className="w-3.5 h-3.5" /> Actioned
                     </span>
                   ) : rec.status === 'In Progress' ? (
                     <span className="inline-flex items-center gap-1.5 text-xs text-blue-400 font-semibold bg-blue-500/10 px-3 py-1.5 rounded-xl border border-blue-500/20">

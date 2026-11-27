@@ -30,7 +30,7 @@ export const ReconciliationPage: React.FC = () => {
       ledgerAmount: '$88,500.00',
       ledgerAccount: '4000 • Operating Revenue',
       matchConfidence: 100,
-      rule: 'Exact Reference & Hash Match',
+      rule: 'Exact Settlement Reference Match',
     },
     {
       id: 'REC-102',
@@ -42,7 +42,7 @@ export const ReconciliationPage: React.FC = () => {
       ledgerAmount: '$14,820.50',
       ledgerAccount: '5100 • Cloud Hosting COGS',
       matchConfidence: 100,
-      rule: 'Automated Invoice Match & OCR',
+      rule: 'Automated Invoice Match & Statement Debit',
     },
     {
       id: 'REC-103',
@@ -54,7 +54,7 @@ export const ReconciliationPage: React.FC = () => {
       ledgerAmount: '$112,000.00',
       ledgerAccount: '6000 • Payroll & Benefits',
       matchConfidence: 100,
-      rule: 'Gusto API Direct Webhook Match',
+      rule: 'Payroll Batch Reference Match',
     },
     {
       id: 'REC-104',
@@ -90,11 +90,11 @@ export const ReconciliationPage: React.FC = () => {
   ];
 
   const connectedFeeds = [
-    { name: 'Silicon Valley Bank', account: 'Primary Operating Checking (..9102)', balance: '$1,840,000.00', status: 'Live Sync', lastSync: '12 mins ago' },
-    { name: 'Mercury Bank', account: 'Treasury & Reserve Account (..4011)', balance: '$640,000.00', status: 'Live Sync', lastSync: '12 mins ago' },
-    { name: 'Stripe Payments', account: 'SaaS Merchant Settlement', balance: '$88,500.00 (In Transit)', status: 'Live Sync', lastSync: '15 mins ago' },
-    { name: 'Brex Corporate Card', account: 'Corporate Expense Card Line', balance: '$34,120.00 Pending', status: 'Live Sync', lastSync: '5 mins ago' },
-    { name: 'QuickBooks Online', account: 'Chart of Accounts & GL sync', balance: '2,842 Records', status: 'Live Sync', lastSync: '1 hour ago' },
+    { name: 'Silicon Valley Bank', account: 'Primary Operating Checking (..9102)', balance: '$1,840,000.00', status: 'Reconciled', lastSync: '12 mins ago' },
+    { name: 'Mercury Bank', account: 'Treasury & Reserve Account (..4011)', balance: '$640,000.00', status: 'Reconciled', lastSync: '12 mins ago' },
+    { name: 'Stripe Payments', account: 'SaaS Merchant Settlement', balance: '$88,500.00 (In Transit)', status: 'Reconciled', lastSync: '15 mins ago' },
+    { name: 'Brex Corporate Card', account: 'Corporate Expense Card Line', balance: '$34,120.00 Pending', status: 'Reconciled', lastSync: '5 mins ago' },
+    { name: 'QuickBooks Online', account: 'Chart of Accounts & GL sync', balance: '2,842 Records', status: 'Reconciled', lastSync: '1 hour ago' },
   ];
 
   return (
@@ -105,7 +105,7 @@ export const ReconciliationPage: React.FC = () => {
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-bold text-white tracking-tight">Bank & Ledger Reconciliation</h1>
             <Badge variant="success" size="sm" dot>
-              98.2% Auto-Matched
+              98.2% Reconciled
             </Badge>
           </div>
           <p className="text-xs text-slate-400 mt-1">
@@ -115,7 +115,7 @@ export const ReconciliationPage: React.FC = () => {
 
         <button className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-md transition-all">
           <RefreshCw className="w-3.5 h-3.5" />
-          <span>Trigger Full Re-Sync</span>
+          <span>Refresh Reconciliation</span>
         </button>
       </div>
 

@@ -47,7 +47,7 @@ export const CompaniesPage: React.FC = () => {
             </Badge>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            Institutional portfolio company monitoring with continuous bank ledger sync and auditable source proofs.
+            Monitor company financial performance, growth trajectory, and underlying bank record reconciliation status.
           </p>
         </div>
       </div>
@@ -143,7 +143,7 @@ export const CompaniesPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <span className="text-[10px] text-slate-500 uppercase block">Monthly Burn</span>
+                  <span className="text-[10px] text-slate-500 uppercase block">Monthly Net Burn</span>
                   <div className="text-base font-bold font-mono text-white mt-0.5">
                     ${(company.burnRate / 1000).toFixed(0)}k / mo
                   </div>
@@ -160,18 +160,18 @@ export const CompaniesPage: React.FC = () => {
                 </div>
 
                 <div className="pt-2 border-t border-slate-800/80">
-                  <span className="text-[10px] text-slate-500 uppercase block">Fund MOIC / IRR</span>
+                  <span className="text-[10px] text-slate-500 uppercase block">Return Multiple (MOIC)</span>
                   <div className="text-sm font-bold font-mono text-white mt-0.5">
-                    {company.moic}x <span className="text-slate-400 text-xs">({company.irr}%)</span>
+                    {company.moic}x <span className="text-slate-400 text-xs">({company.irr}% IRR)</span>
                   </div>
                 </div>
               </div>
 
-              {/* Transparency & Audit status */}
+              {/* Traceability & Audit status */}
               <div className="flex items-center justify-between text-xs text-slate-400 pb-4 border-b border-slate-800/80">
                 <span className="flex items-center gap-1.5 text-emerald-400 font-semibold text-[11px]">
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  {company.sourceAuditStatus} ({company.transparencyScore}%)
+                  {company.reconciliationStatus} ({company.traceabilityScore}%)
                 </span>
                 <span className="text-[11px] text-slate-500">Lead: {company.leadPartner}</span>
               </div>
@@ -186,7 +186,7 @@ export const CompaniesPage: React.FC = () => {
                 }}
                 className="flex-1 py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-sm transition-all text-center"
               >
-                Deep Performance
+                Financial Performance
               </button>
               <button
                 onClick={() => {
@@ -194,7 +194,7 @@ export const CompaniesPage: React.FC = () => {
                   setInvestorSection('transparency');
                 }}
                 className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors"
-                title="View Cryptographic Source Ledger"
+                title="View Source Record Traceability"
               >
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
               </button>

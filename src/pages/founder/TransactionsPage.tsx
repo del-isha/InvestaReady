@@ -10,6 +10,7 @@ import {
   Clock,
   Plus,
   FileSpreadsheet,
+  FileCode2,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Badge } from '../../components/common/Badge';
@@ -27,7 +28,8 @@ export const TransactionsPage: React.FC = () => {
       tx.vendor.toLowerCase().includes(search.toLowerCase()) ||
       tx.category.toLowerCase().includes(search.toLowerCase()) ||
       tx.id.toLowerCase().includes(search.toLowerCase()) ||
-      tx.source.toLowerCase().includes(search.toLowerCase());
+      tx.source.toLowerCase().includes(search.toLowerCase()) ||
+      tx.sourceRecordRef.toLowerCase().includes(search.toLowerCase());
 
     const matchesCategory = filterCategory === 'All' || tx.category === filterCategory;
     const matchesDepartment = filterDepartment === 'All' || tx.department === filterDepartment;
@@ -45,24 +47,20 @@ export const TransactionsPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold text-white tracking-tight">Transactions & Ledger Proof</h1>
+            <h1 className="text-2xl font-bold text-white tracking-tight">Transactions & Contributing Records</h1>
             <Badge variant="brand" size="sm">
-              Live Bank Webhook Sync
+              Statement Reconciled
             </Badge>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            Real-time auditable bank feeds with cryptographic source proof hashes for every entry.
+            General ledger transactions mapped to underlying bank statements, credit card feeds, and settlement references.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
           <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition-all">
             <Download className="w-3.5 h-3.5" />
-            <span>Export General Ledger (CSV)</span>
-          </button>
-          <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-md transition-all">
-            <Plus className="w-3.5 h-3.5" />
-            <span>Manual Entry / Receipt</span>
+            <span>Export Transactions (CSV)</span>
           </button>
         </div>
       </div>
@@ -73,7 +71,7 @@ export const TransactionsPage: React.FC = () => {
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            placeholder="Search vendor, transaction ID, hash or notes..."
+            placeholder="Search vendor, transaction ID, statement reference or notes..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full h-9 pl-9 pr-4 text-xs bg-slate-950 text-slate-200 placeholder-slate-500 rounded-xl border border-slate-800 focus:outline-none focus:border-blue-500 transition-all"
@@ -102,8 +100,8 @@ export const TransactionsPage: React.FC = () => {
           >
             <option value="All">Status: All</option>
             <option value="reconciled">Reconciled</option>
-            <option value="flagged">Flagged</option>
-            <option value="pending">Pending</option>
+            <option value="flagged">Flagged for Review</option>
+            <option value="pending">Pending Statement</option>
           </select>
         </div>
       </div>
@@ -112,19 +110,19 @@ export const TransactionsPage: React.FC = () => {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
         <div className="p-3 rounded-xl bg-slate-900/50 border border-slate-800 flex items-center justify-between">
           <span className="text-slate-400">Total Filtered</span>
-          <span className="text-white font-mono font-bold">{filteredTransactions.length} items</span>
+          <span className="text-white font-mono font-bold">{filteredTransactions.length} records</span>
         </div>
         <div className="p-3 rounded-xl bg-slate-900/50 border border-slate-800 flex items-center justify-between">
           <span className="text-slate-400">Reconciled Rate</span>
           <span className="text-emerald-400 font-mono font-bold">92.3%</span>
         </div>
         <div className="p-3 rounded-xl bg-slate-900/50 border border-slate-800 flex items-center justify-between">
-          <span className="text-slate-400">Flagged Exceptions</span>
+          <span className="text-slate-400">Review Flags</span>
           <span className="text-rose-400 font-mono font-bold">2 items</span>
         </div>
         <div className="p-3 rounded-xl bg-slate-900/50 border border-slate-800 flex items-center justify-between">
-          <span className="text-slate-400">Source Verifier</span>
-          <span className="text-cyan-400 font-mono font-bold">SHA-256 Ready</span>
+          <span className="text-slate-400">Traceability</span>
+          <span className="text-cyan-400 font-mono font-bold">100% Sourced</span>
         </div>
       </div>
 
@@ -137,8 +135,8 @@ export const TransactionsPage: React.FC = () => {
                 <th className="py-3.5 px-4 font-semibold">Tx ID & Date</th>
                 <th className="py-3.5 px-4 font-semibold">Vendor / Description</th>
                 <th className="py-3.5 px-4 font-semibold">Category & Dept</th>
-                <th className="py-3.5 px-4 font-semibold">Bank / Source</th>
-                <th className="py-3.5 px-4 font-semibold">Cryptographic Proof</th>
+                <th className="py-3.5 px-4 font-semibold">Account Source</th>
+                <th className="py-3.5 px-4 font-semibold">Statement Reference</th>
                 <th className="py-3.5 px-4 font-semibold">Amount</th>
                 <th className="py-3.5 px-4 font-semibold text-center">Status</th>
               </tr>
@@ -171,9 +169,9 @@ export const TransactionsPage: React.FC = () => {
                     </div>
                   </td>
                   <td className="py-3.5 px-4">
-                    <span className="font-mono text-[10px] text-slate-400 bg-slate-950 px-2 py-0.5 rounded border border-slate-800 flex items-center gap-1 w-max">
+                    <span className="font-mono text-[10px] text-slate-300 bg-slate-950 px-2 py-0.5 rounded border border-slate-800 flex items-center gap-1 w-max">
                       <ShieldCheck className="w-3 h-3 text-emerald-400" />
-                      {tx.verifiedSourceHash}
+                      {tx.sourceRecordRef}
                     </span>
                   </td>
                   <td className="py-3.5 px-4 font-mono font-bold">

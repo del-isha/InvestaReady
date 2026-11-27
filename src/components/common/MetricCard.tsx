@@ -44,10 +44,10 @@ export const MetricCard: React.FC<MetricCardProps> = ({
             </span>
             {sourceVerified && (
               <span
-                title="Verified against direct bank ledger feed"
+                title="Traced to underlying bank statement records"
                 className="inline-flex items-center text-emerald-400 bg-emerald-500/10 rounded px-1.5 py-0.5 text-[10px] font-medium"
               >
-                <ShieldCheck className="w-3 h-3 mr-0.5 inline" /> Proof
+                <ShieldCheck className="w-3 h-3 mr-0.5 inline" /> Reconciled
               </span>
             )}
           </div>

@@ -49,11 +49,11 @@ export const FounderQuestionsPage: React.FC = () => {
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-bold text-white tracking-tight">Founder Due Diligence Q&A</h1>
             <Badge variant="brand" size="sm">
-              Direct Verification Thread
+              Due Diligence Inquiries
             </Badge>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            Formal inquiry channel between investment committee partners and portfolio founders with attached ledger proofs.
+            Formal inquiry channel between investment committee partners and portfolio founders with attached source records.
           </p>
         </div>
       </div>
@@ -66,7 +66,7 @@ export const FounderQuestionsPage: React.FC = () => {
             <h3 className="text-sm font-bold text-white">Submit Partner Inquiry to Founder</h3>
           </div>
           <Badge variant="brand" size="sm">
-            Tied to Proof Ledger
+            Source Record Attachments
           </Badge>
         </div>
 

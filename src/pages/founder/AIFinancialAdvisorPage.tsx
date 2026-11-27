@@ -34,7 +34,7 @@ export const AIFinancialAdvisorPage: React.FC = () => {
       id: 'msg-1',
       sender: 'assistant',
       timestamp: 'Today at 10:45 AM',
-      text: "Hello Alex! I've synthesized your latest bank statements from Silicon Valley Bank and Mercury with your QuickBooks ledger. Your current runway is 29.5 months with a net burn of $84k/month. How can I assist your financial planning today?",
+      text: "Hello Alex! I have analyzed your reconciled bank and credit card statements. Your current estimated runway is 29.5 months with a net monthly burn of $84k. What strategic decision or expense question would you like to model?",
     },
     {
       id: 'msg-2',
@@ -46,30 +46,29 @@ export const AIFinancialAdvisorPage: React.FC = () => {
       id: 'msg-3',
       sender: 'assistant',
       timestamp: 'Today at 10:49 AM',
-      text: 'I ran a dynamic simulation based on standard Silicon Valley compensation tiers ($195k base + 22% benefits/payroll tax per engineer = ~$80,000/mo incremental burn) combined with a 60-day enterprise renewal lag.',
+      text: 'I ran a simulation modeling 4 engineering hires (~$80,000/mo in combined incremental payroll and overhead) paired with a 60-day lag on pending enterprise renewals.',
       structuredCard: {
-        title: 'Scenario Impact: 4 Senior Hires + 60-Day Deal Lag',
+        title: 'Projected Scenario Impact: 4 Hires + 60-Day Renewal Lag',
         metrics: [
-          { label: 'Adjusted Runway', value: '18.4 Months', trend: '-11.1 Months' },
-          { label: 'New Monthly Net Burn', value: '$164,000 / mo', trend: '+$80,000/mo' },
-          { label: 'Cash Buffer at Q4 2027', value: '$1,120,000', trend: 'Safe threshold' },
-          { label: 'Series B Fundraising Window', value: 'Q1-Q2 2028', trend: 'Ideal Timing' },
+          { label: 'Projected Runway', value: '18.4 Months', trend: '-11.1 Months Buffer' },
+          { label: 'Projected Monthly Net Burn', value: '$164,000 / mo', trend: '+$80,000/mo' },
+          { label: 'Estimated Cash at Month 12', value: '$1,120,000', trend: 'Healthy threshold' },
+          { label: 'Target Fundraise Window', value: 'Q1-Q2 2028', trend: 'Recommended Timing' },
         ],
         recommendation:
-          'Stagger the 4 hires across January (2 engineers) and April (2 engineers) instead of onboarding all 4 simultaneously. This preserves 5.2 additional months of runway while giving your sales pipeline time to close the two pending $1.4M ARR SOWs.',
+          'Consider staggering the 4 hires across January (2 engineers) and April (2 engineers). This preserves an estimated 5.2 additional months of runway while pipeline contracts close.',
         riskScore: 'Moderate',
       },
     },
   ]);
 
   const [input, setInput] = useState('');
-  const [copied, setCopied] = useState(false);
 
   const samplePrompts = [
-    'How do our SaaS unit economics compare to top quartile Series A peers?',
-    'What is the fastest path to cash-flow breakeven without cutting engineering headcount?',
-    'Draft a transparent monthly investor update summarizing November metrics.',
-    'Identify any vendor contracts with suspicious auto-renewals in the next 60 days.',
+    'How do our SaaS unit economics compare to Series A benchmarks?',
+    'What is our projected path to cash-flow breakeven at current burn rates?',
+    'Identify any vendor contracts with rising monthly spend over the last 90 days.',
+    'Draft a monthly investor performance update summarizing November financials.',
   ];
 
   const handleSend = () => {
@@ -90,16 +89,16 @@ export const AIFinancialAdvisorPage: React.FC = () => {
         id: `msg-${Date.now() + 1}`,
         sender: 'assistant',
         timestamp: 'Just now',
-        text: `Analysis generated for: "${input}". Based on your $3.84M ARR and $2.48M in liquid cash, your capital efficiency is in the top 10% of B2B SaaS benchmarks with a Rule of 40 score of 54.2%.`,
+        text: `Analysis generated for: "${input}". Based on your $3.84M annualized ARR and $2.48M in liquid cash, your growth and margin efficiency indicators show strong performance with an estimated Rule of 40 score of 54.2%.`,
         structuredCard: {
-          title: 'Algorithmic Financial Assessment',
+          title: 'Financial Assessment Summary',
           metrics: [
-            { label: 'Rule of 40', value: '54.2%', trend: 'Top Decile' },
-            { label: 'Magic Number', value: '1.24', trend: 'Efficient Sales' },
-            { label: 'Gross Margin', value: '82.4%', trend: 'Strong' },
+            { label: 'Rule of 40 (Est.)', value: '54.2%', trend: 'Strong Efficiency' },
+            { label: 'Sales Efficiency', value: '1.24', trend: 'Healthy Payback' },
+            { label: 'Gross Margin', value: '82.4%', trend: 'Direct COGS Optimized' },
           ],
           recommendation:
-            'Maintain current marketing spend while expanding self-service onboarding to further increase gross margin to ~85%.',
+            'Maintain steady marketing acquisition spend while reviewing inactive SaaS subscriptions to protect operating margins.',
           riskScore: 'Low',
         },
       };
@@ -115,17 +114,17 @@ export const AIFinancialAdvisorPage: React.FC = () => {
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-bold text-white tracking-tight">AI Financial Advisor & Copilot</h1>
             <Badge variant="brand" size="sm" dot>
-              Connected to Live Ledger
+              Grounded in Reconciled Ledger
             </Badge>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            Institutional-grade corporate financial intelligence agent grounded directly in your verified bank transactions.
+            Financial intelligence assistant synthesizing bank statement records, historical spending trends, and growth metrics.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <Badge variant="success" size="md">
-            <ShieldCheck className="w-3.5 h-3.5 inline mr-1" /> Zero Hallucination Mode
+          <Badge variant="neutral" size="md">
+            <ShieldCheck className="w-3.5 h-3.5 inline mr-1 text-emerald-400" /> Grounded in Source Records
           </Badge>
         </div>
       </div>
@@ -153,7 +152,7 @@ export const AIFinancialAdvisorPage: React.FC = () => {
               }`}
             >
               <div className="flex items-center justify-between mb-1 text-[10px] opacity-70">
-                <span>{msg.sender === 'user' ? 'You (Founder)' : 'Investor-Ready Financial Intelligence'}</span>
+                <span>{msg.sender === 'user' ? 'Founder' : 'AI Financial Advisor'}</span>
                 <span>{msg.timestamp}</span>
               </div>
               <p className="whitespace-pre-wrap">{msg.text}</p>
@@ -197,7 +196,7 @@ export const AIFinancialAdvisorPage: React.FC = () => {
 
                   <div className="p-2.5 rounded-lg bg-blue-950/20 border border-blue-900/30 text-[11px] text-slate-300">
                     <span className="text-blue-400 font-bold block mb-0.5">
-                      Executive Recommendation:
+                      Advisory Suggestion:
                     </span>
                     {msg.structuredCard.recommendation}
                   </div>
@@ -227,7 +226,7 @@ export const AIFinancialAdvisorPage: React.FC = () => {
         <div className="p-2 rounded-2xl bg-slate-900 border border-slate-800 flex items-center gap-2">
           <input
             type="text"
-            placeholder="Ask about burn rates, hiring runway impact, unit economics, or investor deck drafts..."
+            placeholder="Ask about burn rates, hiring runway impact, unit economics, or expense trends..."
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSend()}

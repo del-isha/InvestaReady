@@ -58,11 +58,11 @@ export const ReportsPage: React.FC = () => {
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-bold text-white tracking-tight">Financial Reports & Statements</h1>
             <Badge variant="brand" size="sm">
-              GAAP & Audit Ready
+              Accrual Basis
             </Badge>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            Certified financial statements generated directly from reconciled bank feeds and general ledger double entries.
+            Standard financial statements compiled from reconciled bank statements and general ledger entries.
           </p>
         </div>
 

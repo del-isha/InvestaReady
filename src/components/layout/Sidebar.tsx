@@ -39,10 +39,10 @@ export const Sidebar: React.FC = () => {
     { id: 'overview', label: 'Overview', icon: LayoutDashboard },
     { id: 'analytics', label: 'Financial Analytics', icon: BarChart3 },
     { id: 'transactions', label: 'Transactions', icon: Receipt, badge: '12' },
-    { id: 'reconciliation', label: 'Reconciliation', icon: Scale, badge: 'Live' },
-    { id: 'optimizer', label: 'Expense Optimizer', icon: Zap, badge: 'Save $143k' },
-    { id: 'advisor', label: 'AI Financial Advisor', icon: Bot, badge: 'AI' },
-    { id: 'forecasting', label: 'Forecasting', icon: TrendingUp },
+    { id: 'reconciliation', label: 'Reconciliation', icon: Scale, badge: 'Matched' },
+    { id: 'optimizer', label: 'AI Expense Optimizer', icon: Zap, badge: 'Est. $143k' },
+    { id: 'advisor', label: 'AI Financial Advisor', icon: Bot, badge: 'Copilot' },
+    { id: 'forecasting', label: '12-Month Forecasting', icon: TrendingUp },
     { id: 'simulator', label: 'Scenario Simulator', icon: Sliders },
     { id: 'recommendations', label: 'Recommendations', icon: Lightbulb, badge: '5 New' },
     { id: 'reports', label: 'Reports', icon: FileSpreadsheet },
@@ -54,9 +54,9 @@ export const Sidebar: React.FC = () => {
     { id: 'portfolio', label: 'Portfolio Overview', icon: LayoutGrid },
     { id: 'companies', label: 'Companies', icon: Building2, badge: '6' },
     { id: 'performance', label: 'Financial Performance', icon: LineChart },
-    { id: 'transparency', label: 'Financial Transparency', icon: ShieldCheck, badge: 'Audited' },
+    { id: 'transparency', label: 'Financial Transparency', icon: ShieldCheck, badge: 'Traceable' },
     { id: 'reports', label: 'Reports', icon: FolderArchive },
-    { id: 'questions', label: 'Founder Questions', icon: MessageSquareQuote, badge: '1 Pending' },
+    { id: 'questions', label: 'Founder Q&A', icon: MessageSquareQuote, badge: '1 Pending' },
     { id: 'simulator', label: 'Investment Simulator', icon: Calculator },
     { id: 'settings', label: 'Settings', icon: Settings },
   ];
@@ -88,7 +88,7 @@ export const Sidebar: React.FC = () => {
         {/* Navigation Section Title */}
         <div className="px-5 pt-4 pb-2 flex items-center justify-between">
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-            {viewMode === 'founder' ? 'Founder Intelligence' : 'Investor Intelligence'}
+            {viewMode === 'founder' ? 'Founder Mode' : 'Investor Mode'}
           </span>
           <span className="text-[10px] text-blue-400 font-semibold px-1.5 py-0.5 rounded bg-blue-500/10">
             {viewMode === 'founder' ? '12 Modules' : '8 Modules'}
@@ -171,25 +171,25 @@ export const Sidebar: React.FC = () => {
         </nav>
       </div>
 
-      {/* Bottom Switch Card & Trust Verification */}
+      {/* Bottom Switch Card & Traceability Summary */}
       <div className="p-4 border-t border-slate-800/80 bg-[#070a12]">
         <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
           <div className="flex items-center justify-between text-xs mb-1">
             <span className="font-semibold text-slate-300">
-              {viewMode === 'founder' ? 'Founder Mode' : 'Investor Mode'}
+              {viewMode === 'founder' ? 'Founder Experience' : 'Investor Experience'}
             </span>
-            <span className="text-[10px] text-emerald-400 font-mono">SOC2 Type II</span>
+            <span className="text-[10px] text-blue-400 font-mono">Traceable</span>
           </div>
           <p className="text-[11px] text-slate-400 mb-2">
             {viewMode === 'founder'
-              ? 'Switch to see how investors view your metrics.'
+              ? 'Switch to explore how investors view your metrics.'
               : 'Switch to review internal founder operations.'}
           </p>
           <button
             onClick={() => setViewMode(viewMode === 'founder' ? 'investor' : 'founder')}
             className="w-full flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg bg-blue-600/10 hover:bg-blue-600/20 text-blue-400 border border-blue-500/20 text-xs font-semibold transition-all"
           >
-            <span>Switch to {viewMode === 'founder' ? 'Investor' : 'Founder'} View</span>
+            <span>Switch to {viewMode === 'founder' ? 'Investor' : 'Founder'} Mode</span>
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>
